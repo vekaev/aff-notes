@@ -34,7 +34,14 @@ function PlayerDialog({ req, onClose }: { req: Req; onClose: () => void }) {
           <button type="button" className="x" aria-label={t(ui.close)} onClick={() => ref.current?.close()}>×</button>
         </div>
         <div className="player-frame">
-          <iframe src={src} title={req.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+          <iframe
+            src={src}
+            title={req.title}
+            // YouTube refuses to play (Error 153) when the page sends no referrer; hosts like claude.ai strip it.
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
         </div>
         <div className="player-foot">
           <span>{t(ui.notPlaying)}</span>
